@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>د. محمد عصام راضي | استشاري جراحة المخ والأعصاب والعمود الفقري</title>
 <meta property="og:title" content="د. محمد عصام راضي - استشاري جراحة المخ والأعصاب والعمود الفقري">
-<meta property="og:description" content="عيادات المقطم ودمياط - احجز عبر واتساب 01060662468">
 <meta property="og:image" content="https://essamneuro.vercel.app/img/cover.jpg">
+<meta property="og:description" content="عيادات المقطم ودمياط - احجز عبر واتساب 01060662468">
 <meta name="description" content="د. محمد عصام راضي - استشاري جراحة المخ والأعصاب والعمود الفقري وتشوهات العمود الفقري وأورام المخ والحبل الشوكي. عيادات المقطم ودمياط. احجز عبر واتساب 01060662468">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -62,10 +62,6 @@ h2 + .sub,.sub{color:var(--muted);margin-bottom:40px}
 .branch p{color:var(--muted);margin-bottom:18px}
 .branch .btn{font-size:15px;padding:10px 18px}
 .btn-map{background:var(--navy);color:#fff}
-.cta{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;text-align:center;border-radius:28px;padding:60px 30px;margin:0 20px}
-.cta h2{color:#fff}
-.cta p{color:#cdd5e3;margin:8px 0 26px;font-size:18px}
-.cta .phone{font-size:32px;font-weight:900;color:var(--gold2);direction:ltr;display:block;margin-bottom:22px}
 footer{text-align:center;color:var(--muted);padding:40px 20px;font-size:14px}
 footer a{color:var(--navy);font-weight:700}
 .hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;position:relative;z-index:1}
@@ -84,6 +80,18 @@ footer a{color:var(--navy);font-weight:700}
 .posters img{width:100%;border-radius:16px;display:block;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:zoom-in}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;place-items:center;z-index:100;padding:20px}
 #lb img{max-width:100%;max-height:90vh;border-radius:10px}
+.booking{background:#fff}
+.bform{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;background:var(--bg);border:1px solid #ece6d8;border-top:5px solid var(--gold);border-radius:22px;padding:28px}
+.bform label{display:flex;flex-direction:column;gap:6px;font-weight:600;color:var(--navy);font-size:15px}
+.bform .full{grid-column:1/-1}
+.bform input,.bform select,.bform textarea{font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid #d9d2c1;border-radius:12px;background:#fff;color:var(--ink);min-height:46px;width:100%}
+.bform input:focus,.bform select:focus,.bform textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,74,.2)}
+.bform .chk{flex-direction:row;align-items:center;font-weight:400}
+.bform .chk input{width:20px;min-height:20px;height:20px}
+.bform button{justify-content:center;border:0;cursor:pointer;font-family:inherit}
+.err{color:#c0392b;font-weight:700;min-height:0}
+.note{text-align:center;margin-top:18px;color:var(--muted)}
+.note a{color:var(--navy);font-weight:700}
 .float-wa{position:fixed;bottom:22px;left:22px;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:60}
 .float-wa svg{width:32px;height:32px;fill:#fff}
 </style>
@@ -108,7 +116,7 @@ footer a{color:var(--navy);font-weight:700}
 <h1>د. محمد عصام راضي<br><span>استشاري جراحة المخ والأعصاب والعمود الفقري</span></h1>
 <p class="lead">تشوهات العمود الفقري، وأورام المخ والحبل الشوكي، وجراحات العمود الفقري — بخبرة ١٢ سنة في جراحة المخ والأعصاب.</p>
 <div class="btns">
-<a class="btn btn-wa" href="https://wa.me/201060662468" target="_blank" rel="noopener">احجز عبر واتساب</a>
+<a class="btn btn-wa" href="#book">احجز موعدك</a>
 <a class="btn btn-ghost" href="#cases">شوف الحالات</a>
 </div>
 <div class="stats">
@@ -193,15 +201,25 @@ footer a{color:var(--navy);font-weight:700}
 </div>
 </div>
 </section>
-<section id="book" style="padding-top:20px">
-<div class="cta">
-<h2>احجز كشفك دلوقتي</h2>
-<p>ابعت رسالة على واتساب، وتقدر تبعت معاها صور الأشعة أو الرنين</p>
-<a class="phone" href="tel:+201060662468">0106 066 2468</a>
-<div class="btns" style="justify-content:center">
-<a class="btn btn-wa" href="https://wa.me/201060662468" target="_blank" rel="noopener">واتساب</a>
-<a class="btn btn-ghost" href="https://www.facebook.com/essamneuro" target="_blank" rel="noopener">صفحة الفيسبوك</a>
-</div>
+<section id="book" class="booking">
+<div class="wrap">
+<h2>احجز موعدك</h2>
+<div class="line"></div>
+<p class="sub">املا البيانات ودوس "ابعت الحجز" — هيتفتح الواتساب برسالة جاهزة، ابعتها وهنرد عليك نأكد الميعاد</p>
+<form id="bf" class="bform" novalidate>
+<label>الاسم بالكامل *<input name="name" required autocomplete="name"></label>
+<label>رقم الموبايل *<input name="phone" type="tel" inputmode="tel" required placeholder="01xxxxxxxxx" dir="ltr"></label>
+<label>السن<input name="age" type="number" min="0" max="120" inputmode="numeric"></label>
+<label>الفرع *<select name="branch" required><option value="">اختار الفرع</option><option>عيادة المقطم — القاهرة</option><option>عيادة دمياط</option></select></label>
+<label>اليوم المناسب *<input name="date" type="date" required></label>
+<label>الوقت المناسب<select name="time"><option>أي وقت</option><option>بدري</option><option>متأخر</option></select></label>
+<label>نوع الزيارة<select name="type"><option>كشف جديد</option><option>استشارة</option><option>متابعة بعد عملية</option></select></label>
+<label class="full">الشكوى باختصار<textarea name="msg" rows="3" placeholder="مثلاً: ألم في الضهر نازل على الرجل من شهرين"></textarea></label>
+<label class="chk full"><input type="checkbox" name="xray"> معايا أشعة أو رنين (هبعتها على الواتساب)</label>
+<p id="berr" class="full err"></p>
+<button class="btn btn-wa full" type="submit">ابعت الحجز على واتساب</button>
+</form>
+<p class="note">أو كلمنا مباشرة: <a href="tel:+201060662468" dir="ltr">0106 066 2468</a></p>
 </div>
 </section>
 <footer>
@@ -214,6 +232,17 @@ footer a{color:var(--navy);font-weight:700}
 <div id="lb" onclick="this.style.display='none'"><img alt=""></div>
 <script>
 {const lb=document.getElementById('lb');document.querySelectorAll('.gal img,.posters img').forEach(i=>i.addEventListener('click',()=>{lb.querySelector('img').src=i.src;lb.style.display='grid'}));}
+</script>
+<script>
+{const f=document.getElementById('bf'),e=document.getElementById('berr');
+const d=f.date;const t=new Date();d.min=new Date(t.getTime()-t.getTimezoneOffset()*60000).toISOString().slice(0,10);
+f.addEventListener('submit',ev=>{ev.preventDefault();e.textContent='';
+const v=Object.fromEntries(new FormData(f));
+if(!v.name.trim()||!v.branch||!v.date){e.textContent='من فضلك اكتب الاسم واختار الفرع واليوم';return;}
+if(!/^01[0125]\d{8}$/.test(v.phone.replace(/\D/g,''))){e.textContent='رقم الموبايل لازم يكون 11 رقم ويبدأ بـ 01';return;}
+const day=new Date(v.date+'T12:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+const m=['السلام عليكم، عايز أحجز ميعاد 🩺','الاسم: '+v.name.trim(),'الموبايل: '+v.phone,v.age?'السن: '+v.age:'','الفرع: '+v.branch,'اليوم: '+day,'الوقت: '+v.time,'نوع الزيارة: '+v.type,v.msg.trim()?'الشكوى: '+v.msg.trim():'',v.xray?'معايا أشعة/رنين وهبعتها':''].filter(Boolean).join('\n');
+window.open('https://wa.me/201060662468?text='+encodeURIComponent(m),'_blank');});}
 </script>
 </body>
 </html>
