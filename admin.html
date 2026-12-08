@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>حجوزات العيادة | د. محمد عصام</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1a2e;--navy2:#13294a;--gold:#c9a24a;--gold2:#e8cf8a;--ink:#1d2433;--muted:#5b6475;--bg:#f4f2ec;--wa:#25d366;--red:#c0392b;--blue:#2563eb}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5;border-bottom:2px solid var(--gold)}
+header h1{font-size:19px}header h1 span{color:var(--gold2)}
+button,input,select{font:inherit}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:15px;min-height:42px;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.b-out{background:transparent;color:#cdd5e3;border:1px solid #33507a}
+.b-wa{background:var(--wa);color:#fff}.b-ok{background:var(--blue);color:#fff}.b-done{background:#0f766e;color:#fff}
+.b-no{background:#fff;color:var(--red);border:1.5px solid var(--red)}.b-gray{background:#e6e2d8;color:var(--ink)}
+main{max-width:1000px;margin:auto;padding:16px}
+#login{max-width:380px;margin:60px auto;background:#fff;padding:28px;border-radius:20px;border-top:5px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+#login h2{color:var(--navy);margin-bottom:6px}#login p{color:var(--muted);font-size:14px;margin-bottom:16px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px;color:var(--navy)}
+input,select{width:100%;padding:10px 12px;border:1.5px solid #d9d2c1;border-radius:10px;font-size:16px;background:#fff;min-height:44px}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.err{color:var(--red);font-weight:700;margin-top:10px;min-height:1em}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.stat{background:#fff;border-radius:14px;padding:12px;text-align:center;cursor:pointer;border:2px solid transparent}
+.stat.on{border-color:var(--gold)}
+.stat b{display:block;font-size:26px;color:var(--navy);line-height:1.2}.stat small{color:var(--muted);font-size:13px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.filters>*{flex:1 1 180px}
+.list{display:grid;gap:12px}
+.bk{background:#fff;border-radius:16px;padding:16px;border-right:6px solid #ccc;box-shadow:0 3px 12px rgba(0,0,0,.04)}
+.bk.new{border-right-color:var(--gold)}.bk.confirmed{border-right-color:var(--blue)}.bk.done{border-right-color:#0f766e}.bk.cancelled{border-right-color:var(--red);opacity:.7}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.nm{font-size:19px;font-weight:900;color:var(--navy)}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.t-new{background:#fbf1d8;color:#8a6a12}.t-confirmed{background:#dbe7ff;color:#1d4ed8}.t-done{background:#d5f1ec;color:#0f766e}.t-cancelled{background:#fde2df;color:var(--red)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0;color:var(--muted);font-size:15px}
+.meta b{color:var(--ink)}
+.msg{background:var(--bg);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}
+.appt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.appt input{max-width:170px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.empty{text-align:center;color:var(--muted);padding:40px;background:#fff;border-radius:16px}
+.ref{font-family:monospace;color:var(--muted);font-size:13px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.acts .btn{flex:1 1 45%}}
+</style>
+</head>
+<body>
+<header><h1>حجوزات <span>د. محمد عصام</span></h1><button id="out" class="btn b-out" hidden>خروج</button></header>
+<main>
+<section id="login">
+<h2>تسجيل الدخول</h2>
+<p>ادخل بنفس الإيميل والباسورد بتوع أدمن تطبيق العمليات</p>
+<form id="lf">
+<label>الإيميل<input name="email" type="email" required autocomplete="username" dir="ltr"></label>
+<label>الباسورد<input name="pass" type="password" required autocomplete="current-password" dir="ltr"></label>
+<button class="btn b-ok" style="width:100%;margin-top:16px">دخول</button>
+<p id="lerr" class="err"></p>
+</form>
+</section>
+<section id="app" hidden>
+<div class="stats" id="stats"></div>
+<div class="filters">
+<input id="q" placeholder="بحث بالاسم أو الرقم">
+<select id="fb"><option value="">كل الفروع</option><option>عيادة المقطم — القاهرة</option><option>عيادة دمياط</option></select>
+<select id="fd"><option value="">كل الأيام</option><option value="today">النهارده</option><option value="tomorrow">بكرة</option><option value="upcoming">الجاية</option><option value="past">اللي فاتت</option></select>
+</div>
+<div id="list" class="list"></div>
+</section>
+</main>
+<script type="module">
+const cfg={apiKey:"AIzaSyAOyUYKw1z0pDQU7WVAZTlDMoHwIJb3-bw",authDomain:"alsalam-or.firebaseapp.com",projectId:"alsalam-or",storageBucket:"alsalam-or.firebasestorage.app",messagingSenderId:"734309718104",appId:"1:734309718104:web:ad00e76ceca3797c6e522d"};
+const B='https://www.gstatic.com/firebasejs/10.12.2/';
+const [A,U,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+const app=A.initializeApp(cfg),auth=U.getAuth(app),db=F.getFirestore(app);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={new:'جديد',confirmed:'مؤكد',done:'تم الكشف',cancelled:'ملغي'};
+let all=[],filt='new',unsub=null;
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const today=()=>iso(new Date()),tom=()=>{const d=new Date();d.setDate(d.getDate()+1);return iso(d)};
+const dayName=s=>{try{return new Date(s+'T12:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})}catch{return s}};
+const intl=p=>'2'+String(p).replace(/\D/g,'');
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();$('#lerr').textContent='';
+const fd=new FormData(e.target);
+try{await U.signInWithEmailAndPassword(auth,fd.get('email').trim(),fd.get('pass'));}
+catch(err){$('#lerr').textContent='الإيميل أو الباسورد غلط';}});
+$('#out').onclick=()=>U.signOut(auth);
+U.onAuthStateChanged(auth,u=>{
+$('#login').hidden=!!u;$('#app').hidden=!u;$('#out').hidden=!u;
+if(unsub){unsub();unsub=null}
+if(!u)return;
+unsub=F.onSnapshot(F.query(F.collection(db,'clinicBookings'),F.orderBy('createdAt','desc'),F.limit(500)),s=>{
+all=s.docs.map(d=>({id:d.id,...d.data()}));render();
+},err=>{$('#list').innerHTML='<div class="empty">مش قادر أقرا الحجوزات — اتأكد إنك داخل بإيميل الأدمن</div>';});
+});
+['#q','#fb','#fd'].forEach(s=>$(s).addEventListener('input',render));
+function render(){
+const c={new:0,confirmed:0,done:0,cancelled:0};all.forEach(b=>c[b.status]=(c[b.status]||0)+1);
+$('#stats').innerHTML=Object.keys(ST).map(k=>`<div class="stat ${filt===k?'on':''}" data-k="${k}"><b>${c[k]}</b><small>${ST[k]}</small></div>`).join('');
+document.querySelectorAll('.stat').forEach(el=>el.onclick=()=>{filt=filt===el.dataset.k?'':el.dataset.k;render();});
+const q=$('#q').value.trim(),br=$('#fb').value,fd=$('#fd').value,t=today(),tm=tom();
+const rows=all.filter(b=>(!filt||b.status===filt)&&(!br||b.branch===br)&&(!q||(b.name||'').includes(q)||(b.phone||'').includes(q))
+&&(!fd||(fd==='today'&&b.date===t)||(fd==='tomorrow'&&b.date===tm)||(fd==='upcoming'&&b.date>=t)||(fd==='past'&&b.date<t)));
+if(fd==='upcoming'||fd==='today'||fd==='tomorrow')rows.sort((a,b)=>(a.date+(a.appt||'')).localeCompare(b.date+(b.appt||'')));
+$('#list').innerHTML=rows.length?rows.map(card).join(''):'<div class="empty">مفيش حجوزات هنا</div>';
+}
+function card(b){
+const created=b.createdAt?.toDate?b.createdAt.toDate().toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+return `<div class="bk ${esc(b.status)}" data-id="${esc(b.id)}">
+<div class="top"><div><div class="nm">${esc(b.name)}</div><span class="ref">#${esc(b.id.slice(0,6).toUpperCase())} · اتحجز ${esc(created)}</span></div><span class="tag t-${esc(b.status)}">${esc(ST[b.status]||b.status)}</span></div>
+<div class="meta"><span>📞 <b dir="ltr">${esc(b.phone)}</b></span><span>📍 <b>${esc(b.branch)}</b></span><span>📅 <b>${esc(dayName(b.date))}</b></span><span>🕐 ${esc(b.time)}</span>${b.age?`<span>السن: <b>${esc(b.age)}</b></span>`:''}<span>${esc(b.type)}</span>${b.xray?'<span>🩻 معاه أشعة</span>':''}</div>
+${b.msg?`<div class="msg">${esc(b.msg)}</div>`:''}
+<div class="appt"><label style="margin:0">ميعاد الكشف:</label><input type="date" class="ad" value="${esc(b.date)}"><input type="time" class="at" value="${esc(b.appt||'')}"></div>
+<div class="acts">
+${b.status!=='confirmed'&&b.status!=='done'?'<button class="btn b-ok" data-a="confirm">✔ تأكيد وابعت للمريض</button>':''}
+${b.status==='confirmed'?'<button class="btn b-wa" data-a="remind">🔔 تذكير واتساب</button><button class="btn b-done" data-a="done">تم الكشف</button>':''}
+<a class="btn b-wa" href="https://wa.me/${esc(intl(b.phone))}" target="_blank" rel="noopener">واتساب</a>
+<a class="btn b-gray" href="tel:${esc(b.phone)}">اتصال</a>
+${b.status!=='cancelled'?'<button class="btn b-no" data-a="cancel">إلغاء</button>':'<button class="btn b-gray" data-a="restore">رجّعه</button>'}
+${b.status==='cancelled'?'<button class="btn b-no" data-a="del">مسح</button>':''}
+</div></div>`;
+}
+$('#list').addEventListener('click',async e=>{
+const btn=e.target.closest('button[data-a]');if(!btn)return;
+const el=btn.closest('.bk'),id=el.dataset.id,b=all.find(x=>x.id===id),ref=F.doc(db,'clinicBookings',id);
+const date=el.querySelector('.ad').value,appt=el.querySelector('.at').value;
+const a=btn.dataset.a;btn.disabled=true;
+try{
+if(a==='confirm'||a==='remind'){
+const when=dayName(date)+(appt?(' الساعة '+new Date('2000-01-01T'+appt).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'2-digit'})):'');
+const txt=(a==='confirm'?`أهلاً ${b.name} 👋\nتم تأكيد حجزك عند د. محمد عصام راضي ✅`:`أهلاً ${b.name} 👋\nبنفكرك بميعادك عند د. محمد عصام راضي`)+`\n📍 ${b.branch}\n📅 ${when}\n${b.branch.includes('المقطم')?'العنوان: المقطم، شارع 9، أمام مستشفى المقطم التخصصي، أعلى معمل المختبر':'العنوان: دمياط، سيف الدين، شارع النادي القديم'}\nمن فضلك هات معاك أي أشعة أو تحاليل قديمة.\nرقم الحجز: ${id.slice(0,6).toUpperCase()}`;
+window.open('https://wa.me/'+intl(b.phone)+'?text='+encodeURIComponent(txt),'_blank');
+if(a==='confirm')await F.updateDoc(ref,{status:'confirmed',date,appt,updatedAt:F.serverTimestamp()});
+}else if(a==='done')await F.updateDoc(ref,{status:'done',updatedAt:F.serverTimestamp()});
+else if(a==='cancel'){if(confirm('إلغاء حجز '+b.name+'؟'))await F.updateDoc(ref,{status:'cancelled',updatedAt:F.serverTimestamp()});}
+else if(a==='restore')await F.updateDoc(ref,{status:'new',updatedAt:F.serverTimestamp()});
+else if(a==='del'){if(confirm('مسح الحجز نهائي؟'))await F.deleteDoc(ref);}
+}catch(err){alert('حصلت مشكلة: '+err.message)}
+btn.disabled=false;
+});
+</script>
+</body>
+</html>
